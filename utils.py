@@ -68,7 +68,7 @@ def hp_bar(current, total, width=20):
     filled = int(width * current / total)
     if current > 0 and filled == 0:
         filled = 1
-    return RED + "█" * filled + GREY + "░" * (width - filled) + RESET
+    return RED + "█"  * filled + GREY + "░" * (width - filled) + RESET #/u2568 for the block!
 
 def header(title):
     print()
