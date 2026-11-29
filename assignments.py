@@ -20,7 +20,7 @@ def view_assignments():
         if left == 0:
             print("   " + GREEN + "DEFEATED!" + RESET)
         else:
-            print(f"   HP {hp_bar(left, total)} {left}/{total}   {deadline_text(a['deadline'])}")
+            print(f"HP {hp_bar(left, total)} {left}/{total}   {deadline_text(a['deadline'])}")
 
 #add assignment
 def add_assignment():
@@ -33,13 +33,13 @@ def add_assignment():
         "name": name, "subject": subject, "deadline": deadline.isoformat(),
         "total_parts": str(parts), "done_parts": "0"
     })
-    print(GREEN + f"  A new mini-boss appeared: {name}" + RESET)
+    print(GREEN + f"A new mini-boss appeared: {name}" + RESET)
 
 ##remove assignment
 def remove_assignment():
     header("REMOVE ASSIGNMENT")
     if not data["assignments"]:
-        print("  No assignments to remove.")
+        print("No assignments to remove.")
         return
     for i, a in enumerate(data["assignments"], 1):
         print(f"  {GREEN}{i}.{RESET} {a['name']} ({a['subject']})")
@@ -48,14 +48,14 @@ def remove_assignment():
     if choice == 0:
         return
     removed = data["assignments"].pop(choice - 1)
-    print(RED + f"  Removed mini-boss: {removed['name']}" + RESET)
+    print(RED + f"Removed mini-boss: {removed['name']}" + RESET)
 
 #to work on assignment
 def work_on_assignment():
     header("WORK ON ASSIGNMENT")
     active = [a for a in data["assignments"] if int(a["done_parts"]) < int(a["total_parts"])]
     if not active:
-        print("  No active mini-bosses.")
+        print("  No ACTIVE mini-bosses!!")
         return
     for i, a in enumerate(active, 1):
         left = int(a["total_parts"]) - int(a["done_parts"])
@@ -71,5 +71,5 @@ def work_on_assignment():
     print(f"  You hit {a['name']} for {parts} damage!")
     award_xp(XP_ASSIGN_PART * parts)
     if int(a["done_parts"]) == int(a["total_parts"]):
-        print(YELLOW + f"  *** MINI-BOSS DEFEATED: {a['name']} ***" + RESET)
+        print(YELLOW + f"*** MINI-BOSS DEFEATED: {a['name']} ***" + RESET)
         award_xp(XP_ASSIGN_KILL)
